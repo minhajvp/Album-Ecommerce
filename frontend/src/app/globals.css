@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-poppins), var(--font-manrope), var(--font-inter), sans-serif;
+  --font-poppins: var(--font-poppins), var(--font-manrope), var(--font-inter), sans-serif;
+
+  --color-charcoal: #0F0F0F;
+  --color-charcoal-light: #1A1A1A;
+  --color-warm-white: #F7F3EF;
+  --color-beige: #F2ECE6;
+  --color-beige-dark: #E4DCD3;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #8B6F4E;
+  --color-gold-light: #BFA98A;
+  --color-luxury-border: #D5CBBF;
+  
+  --animate-fade-in: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-up: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --font-lufga: var(--font-lufga-local), sans-serif;
+}
+
+/* Force Poppins font on all components inside the admin panel */
+.admin-panel, .admin-panel * {
+  font-family: var(--font-poppins), var(--font-sans), sans-serif !important;
+}
+
+/* Force Lufga font on all components inside the home page */
+.home-page-font, .home-page-font * {
+  font-family: var(--font-lufga-local), sans-serif !important;
+}
+
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --background: #F7F3EF;
+  --foreground: #0F0F0F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom premium selection and transitions */
+::selection {
+  background-color: #D4AF37;
+  color: #0F0F0F;
+}
+
+/* Smooth luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B6F4E;
+}
+
+/* Utility classes for luxury spacing and styling */
+.luxury-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (max-width: 768px) {
+  .luxury-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
